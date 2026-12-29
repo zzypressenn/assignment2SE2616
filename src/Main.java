@@ -1,28 +1,21 @@
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Locale;
 
 public class Main {
     public static void main(String[] args) {
-        ArrayList<Person> people = new ArrayList<>();
-        people.add(new Employee("John", "Lennon", "Manager", 27045.78));
-        people.add(new Employee("George", "Harrison", "Doctor", 50000.00));
-        people.add(new Student("Ringo", "Starr", 2.0));
-        people.add(new Student("Paul", "McCartney", 3.0));
-
-        for (int i = 0; people.size() > i - 1; i++) {
-            for (int j = 0; people.size() - 1 - i > j; j++) {
-                if (people.get(j).compareTo(people.get(j + 1)) > 0) {
-                    Person temp = people.get(j);
-                    people.set(j, people.get(j + 1));
-                    people.set(j + 1, temp);
-                }
-            }
-        }
-        printData(people);
+        ArrayList<Person> person = new ArrayList<>();
+        person.add(new Employee("John", "Lennon", "Manager", 27045.78));
+        person.add(new Employee("George", "Harrison", "Doctor", 50000.00));
+        person.add(new Student("Ringo", "Starr", 1.0));
+        person.add(new Student("Paul", "McCartney", 3.0));
+        Collections.sort(person);
+        printData(person);
     }
 
-    public static void printData(Iterable<Person> people) {
-        for (Person person : people) {
-            System.out.println(person.toString() + " earns " + person.getPaymentAmount() + " tenge");
+    public static void printData(Iterable<Person> person) {
+        for (Person p : person) {
+            System.out.printf(Locale.US, "%s earns %.2f tenge%n", p.toString(), p.getPaymentAmount());
         }
     }
 }
